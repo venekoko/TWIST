@@ -1,0 +1,21 @@
+TWIST V8 — GMAIL
+=================
+
+Cette archive contient :
+- TWIST_V6_INTACTE : copie exacte de la V6 fournie.
+- TWIST_V7 : version V7 conservée telle quelle.
+- TWIST_V8 : copie de V7 avec le bouton de préparation e-mail corrigé.
+
+CHANGEMENT V8
+- Dans l'ancien mode Email, le bouton "Préparer dans Gmail" ouvre directement Gmail dans un nouvel onglet.
+- Le brouillon est prérempli avec le destinataire, l'objet et le message.
+- Le bouton ne passe plus par le protocole mailto:, qui pouvait ouvrir Outlook selon les réglages Windows.
+- Le mode à l'aveugle de V7 préparait déjà ses e-mails dans Gmail ; ce comportement est conservé.
+
+À SAVOIR
+- Il faut être connecté à Gmail dans le navigateur pour voir le brouillon.
+- L'envoi n'est pas automatique : vérifie le message puis clique toi-même sur Envoyer.
+- Si plusieurs comptes Google sont ouverts, Gmail peut choisir le compte actuellement actif.
+
+Le backend Supabase requis par le mode à l'aveugle reste à déployer séparément, comme expliqué dans TWIST_V8/LISEZ-MOI-V7.txt.
+La V6 et la V7 dans cette archive sont conservées sans modification.

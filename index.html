@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070b">
+  <meta name="description" content="TWIST — Le Secret Santa nouvelle génération.">
+  <title>TWIST — Le cadeau surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TWIST accueil">TWIST<span>.</span></a>
+    
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        
+        <h1>Le hasard a<br><span class="gradient-text">du cœur.</span></h1>
+        <p class="lead">Un petit cadeau, une belle surprise et beaucoup de sourires.<br>TWIST s’occupe de distribuer les secrets !</p>
+        <button class="hold-button hero-button" data-hold="start">
+          <span class="hold-fill"></span><span class="hold-label">Maintenir pour commencer</span>
+        </button>
+        
+      </div>
+      
+    </section>
+
+    <section id="mode" class="screen">
+      <div class="mode-heading">
+        <h2>Comment souhaitez-vous<br><span class="gradient-text">jouer ?</span></h2>
+        <p class="section-copy">Deux façons de partager les surprises, à toi de choisir !</p>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card email-mode" type="button" data-mode="email">
+          <span class="mode-icon">✉</span>
+          <span class="mode-title">Mode Email</span>
+          <span class="mode-description">Chaque participant reçoit son destinataire directement dans sa boîte mail.</span>
+          <span class="mode-cta">Choisir le mode email <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="mode-card place-mode" type="button" data-mode="place">
+          <span class="mode-icon">✦</span>
+          <span class="mode-title">Mode sur place</span>
+          <span class="mode-description">On se passe l'appareil, chacun découvre son résultat puis le verrouille.</span>
+          <span class="mode-cta">Choisir le mode sur place <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="mode-card blind-mode" type="button" data-mode="blind">
+          <span class="mode-icon">🔐</span>
+          <span class="mode-title">Mode à l’aveugle</span>
+          <span class="mode-description">Chacun reçoit un lien personnel pour découvrir son destinataire en privé.</span>
+          <span class="mode-cta">Créer les liens secrets <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+      <div class="bottom-actions mode-back"><button id="mode-back" class="text-button">Retour</button></div>
+    </section>
+
+    <section id="people" class="screen">
+      <div class="step-head"><span class="step-number">01</span><div><h2>Qui participe<span class="gradient-text"> ?</span></h2></div></div>
+      <p id="people-intro" class="section-copy">Ajoute les participants. Chacun recevra son petit secret en privé.</p>
+      <div id="name-list" class="name-list"></div>
+      <div id="organizer-choice" class="organizer-choice" hidden>
+        <label for="organizer-select">Ton prénom (organisateur)</label>
+        <select id="organizer-select"></select>
+        <small>Tu verras uniquement ton propre destinataire dans le récapitulatif.</small>
+      </div>
+      <button id="add-name" class="add-button"><span>＋</span> Ajouter un participant</button>
+      <div class="bottom-actions"><button id="people-back" class="text-button">Retour</button><button id="to-rules" class="primary-button">Continuer</button></div>
+      <p id="people-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="rules" class="screen">
+      <div class="step-head"><span class="step-number">02</span><div><h2>Les petites<br><span class="gradient-text">exceptions.</span></h2></div></div>
+      <p class="section-copy">Tu souhaites éviter certaines associations ? Tu peux nous le préciser ici.</p>
+      <div class="rule-card">
+        <div class="rule-title">ASSOCIATION INTERDITE</div>
+        <div class="rule-fields"><label>Cette personne<select id="giver-select"></select></label><span class="rule-arrow">↛</span><label>Ne doit pas offrir à<select id="receiver-select"></select></label></div>
+        <button id="add-rule" class="add-button compact"><span>＋</span> Ajouter cette restriction</button>
+      </div>
+      <div class="rules-list-wrap"><div class="rule-title">TES RESTRICTIONS <span id="rule-count">0</span></div><div id="rules-list" class="rules-list"><p class="empty-note">Aucune restriction pour le moment.</p></div></div>
+      <div class="bottom-actions"><button id="back-people" class="text-button">Retour</button><button id="launch" class="primary-button">Lancer le tirage</button></div>
+      <p id="rules-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="mix" class="screen">
+      <div class="mix-stage"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="mix-symbol">T<span>W</span>I<span>S</span>T</div><div class="mix-status" id="mix-status">On prépare les surprises…</div><div class="mix-dots"><i></i><i></i><i></i></div></div>
+    </section>
+
+    <section id="reveal" class="screen">
+      <div class="step-head reveal-head"><span class="step-number">03</span><div><h2>Les surprises<br><span class="gradient-text">s’envolent !</span></h2></div></div>
+      <p class="section-copy">Passe l'appareil à chaque participant. Une fois son résultat fermé, il sera verrouillé.</p>
+      <div class="privacy-note"><span>✉</span><div><strong>Prêts à faire plaisir ?</strong><small>Chaque bouton prépare un message privé dans l’application e-mail ou SMS de ton appareil. Tu pourras vérifier puis envoyer le message.</small></div></div>
+      <div id="participant-buttons" class="participant-grid"></div>
+      <div class="reveal-footer"><button id="restart" class="text-button restart-button">Recommencer un tirage</button><span id="remaining"></span></div>
+    </section>
+
+    <section id="blind-result" class="screen">
+      <div class="blind-result-card">
+        <div class="blind-lock">✦</div>
+        <p class="blind-kicker">UNE SURPRISE TWIST</p>
+        <h2 id="blind-greeting">Ton tirage est prêt.</h2>
+        <p class="section-copy" id="blind-copy">Voici la personne à qui tu vas offrir un cadeau :</p>
+        <div class="blind-recipient" id="blind-recipient">…</div>
+        <p class="blind-secret">Garde ce secret précieusement. 🎁</p>
+        <p class="error" id="blind-error" role="alert"></p>
+        <a class="text-button blind-home" href="./">Retour à l’accueil</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="reveal-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="reveal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close-x" class="modal-x" aria-label="Fermer">×</button>
+      <div class="modal-orbit"></div><div class="modal-eyebrow">TON DESTINATAIRE EST...</div>
+      <h2 id="modal-title">—</h2><div class="modal-line"></div>
+      <p>Garde ce secret précieusement.</p>
+      <button id="lock-result" class="primary-button lock-button">Fermer et verrouiller 🔒</button>
+      <small>Après fermeture, ce résultat ne pourra plus être rouvert sur cet appareil.</small>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+TWIST V7 — MODE À L’AVEUGLE
+=============================
+
+IMPORTANT
+- Le dossier original "Twist 6" est conservé sans modification dans cette archive.
+- Le nouveau site se trouve dans "TWIST_V7".
+- La V7 conserve les modes V6 (Email et sur place) et ajoute le mode à l’aveugle.
+- La V6 n’a pas été écrasée.
+
+NOUVEAU MODE À L’AVEUGLE
+1. Saisis le prénom et l’adresse e-mail de chaque participant.
+2. Choisis ton propre prénom dans la liste organisateur.
+3. Ajoute si besoin les restrictions habituelles.
+4. Le serveur réalise le tirage et conserve les résultats dans une table dédiée.
+5. TWIST affiche ton propre destinataire et prépare un lien opaque pour chacun des autres participants.
+6. Tu peux copier chaque lien ou ouvrir un brouillon d’e-mail dans ta messagerie.
+7. Le participant ouvre son lien et ne voit que son prénom et son destinataire.
+
+CONFIDENTIALITÉ : LIMITE IMPORTANTE
+Les résultats ne sont pas affichés dans la liste des liens et chaque lien ne révèle qu’un seul résultat.
+Cependant, puisque l’organisateur copie et envoie lui-même les liens, il pourrait techniquement ouvrir les liens des autres.
+Le système ne peut pas empêcher cela tout en donnant à l’organisateur les liens à envoyer.
+Pour empêcher techniquement l’organisateur de voir les autres tirages, il faudrait envoyer les liens directement aux participants depuis un service e-mail vérifié, ou leur demander une vérification d’identité individuelle.
+
+CONFIGURATION SUPABASE NÉCESSAIRE AVANT LE MODE À L’AVEUGLE
+Le code du site est prêt, mais le backend doit être installé dans le projet Supabase "Studio Neon".
+Aucune modification Supabase n’a été effectuée par la création de cette archive.
+
+A. Créer la table dédiée
+- Ouvre Supabase > projet Studio Neon > SQL Editor.
+- Ouvre le fichier supabase/twist-v7-schema.sql.
+- Exécute son contenu une seule fois.
+- Cette table est isolée : elle ne modifie aucune table existante de Studio Neon.
+
+B. Créer l’Edge Function
+- Crée une nouvelle fonction nommée exactement : twist-blind-draw.
+- Copie le contenu de supabase/functions/twist-blind-draw/index.ts dans son éditeur.
+- Déploie la fonction.
+- Dans les réglages de cette fonction, désactive "Verify JWT" (verify_jwt = false).
+  La fonction vérifie elle-même le code organisateur pour l’action create.
+  L’action reveal est protégée par un jeton aléatoire long et non devinable.
+- Le fichier supabase/config.toml contient aussi le réglage attendu pour un déploiement avec la CLI.
+
+C. Secrets
+- La fonction utilise le secret déjà existant TWIST_ORGANIZER_TOKEN.
+- Elle utilise les variables Supabase serveur SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY.
+- Ne place jamais la clé service_role ni le code organisateur dans le JavaScript du site.
+- Ne communique aucune clé privée dans une conversation ou un e-mail.
+
+D. Publication du site
+- Publie le contenu du dossier TWIST_V7 sur Netlify.
+- Le mode à l’aveugle doit être ouvert depuis l’adresse https://...netlify.app/ ; il ne peut pas créer de liens depuis un fichier ouvert directement sur l’ordinateur.
+
+TESTS À EFFECTUER AVANT LE VRAI TIRAGE
+- Faire un tirage test avec des prénoms et adresses e-mail de test.
+- Vérifier que le résultat organisateur est affiché.
+- Ouvrir un lien participant dans une fenêtre privée et vérifier qu’il affiche uniquement le résultat associé.
+- Vérifier qu’un lien modifié au hasard est refusé.
+- Vérifier que les restrictions impossibles sont refusées.
+- Ne pas utiliser les vraies adresses des amis tant que tous les tests ne sont pas réussis.
+
+ANCIEN MODE EMAIL
+Le mode Email V6 reste présent. Avec TWIST_FROM_EMAIL = onboarding@resend.dev, Resend est limité aux destinataires de test tant qu’un domaine expéditeur vérifié n’est pas configuré.
+
+FICHIERS
+- index.html, css/style.css, js/app.js : site V7.
+- supabase/twist-v7-schema.sql : table isolée du mode à l’aveugle.
+- supabase/functions/twist-blind-draw/index.ts : backend sécurisé.
+- supabase/config.toml : réglage Verify JWT pour la nouvelle fonction.
+- Le dossier "Twist 6" est la copie d’origine conservée intacte.
